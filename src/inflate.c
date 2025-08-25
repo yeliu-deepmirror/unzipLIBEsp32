@@ -91,6 +91,16 @@
 #  endif
 #endif
 
+
+#if defined(CONFIG_IDF_TARGET_ESP32S3)
+#include "esp_rom_crc.h"
+uint32_t crc32(uint32_t crc, const uint8_t *buf, size_t len) {
+    return esp_rom_crc32_le(crc, buf, len);
+}
+#endif // if defined(CONFIG_IDF_TARGET_ESP32S3)
+
+
+
 /* function prototypes */
 local int inflateStateCheck OF((z_streamp strm));
 local void fixedtables OF((struct inflate_state FAR *state));
